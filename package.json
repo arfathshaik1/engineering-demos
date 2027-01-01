@@ -1,0 +1,14 @@
+{
+  "name": "engineering-demos",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Independent browser demos and reproducible SQL and shell exercises using synthetic data",
+  "scripts": {
+    "test": "node tests/browser.cjs",
+    "test:samples": "sh tests/samples.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

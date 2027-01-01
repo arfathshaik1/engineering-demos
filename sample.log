@@ -1,0 +1,5 @@
+08:00 INFO api Ready
+08:01 ERROR batch File delayed
+08:02 WARN api Slow response
+08:03 ERROR batch Retry failed
+08:04 ERROR api Timeout

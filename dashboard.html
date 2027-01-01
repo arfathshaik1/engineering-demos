@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order desk · Interactive demo by Arfath Shaik</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(92%,1130px);font:16px/1.5 system-ui;color:#253531;background:#f5f5ef;padding-bottom:70px}header,.row,form{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c9d3cb;padding:24px 0}a{color:#126353}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.06em;margin:30px 0 0}h2{font-size:21px;letter-spacing:-.04em}p{margin:5px 0 24px;color:#4c6159}small,header span{font:600 12px monospace;letter-spacing:.08em;text-transform:uppercase}
+#stats,#stock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}article,section,form{padding:clamp(13px,2vw,24px);border-radius:14px;background:white;border:1px solid #dbe0da}article:first-child,button.primary{background:#104e44;color:white}article b{display:block;font-size:clamp(22px,3vw,35px);letter-spacing:-.04em}section,form{margin-top:18px}section h2,form h2{margin:0 0 10px}input,button,select{font:inherit;padding:9px 12px;border:1px solid #bdcbc5;color:#173831;border-radius:8px;background:white;max-width:100%;min-height:44px}button{cursor:pointer}button:hover{box-shadow:0 0 0 2px #6ab498}label{display:grid;gap:5px;font-size:14px;flex:1;min-width:140px}label input,label select{font-size:16px;width:100%}form{align-items:end}form h2{width:100%}#orders>div{display:grid;grid-template-columns:1.1fr 1fr .7fr .7fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #dae0da}#orders button{font-size:14px;padding:6px 10px}#orders span{overflow-wrap:anywhere}.paid{color:#196351}.due{color:#965000}meter{display:block;width:100%;accent-color:#136958}#notice{color:#145745;font-weight:600;margin:12px 0}#sales{display:flex;gap:12px;align-items:end;height:165px}#sales div{flex:1;font-size:12px;text-align:center}#sales i{display:block;background:#5b9484;border-radius:5px 5px 0 0;margin:6px auto;width:80%}#sales div:last-child i{background:#103f37}
+@media(max-width:760px){#orders>div{grid-template-columns:1fr 1fr}#stats,#stock{gap:6px}#stats article{padding:10px}article b{font-size:18px}small{font-size:10px}#sales{gap:3px}#sales div{font-size:10px}#stock{grid-template-columns:1fr}}
+@media print{body>*:not(#invoice){display:none!important}#invoice{display:block!important}}
+</style><script>try{if(localStorage.getItem('studioTheme')==='day')document.documentElement.classList.add('day')}catch{}</script>
+<style>
+@media screen{
+html:not(.day){color-scheme:dark;background:#101011}
+html:not(.day) body{background:#101011;color:#f4f3ef}
+html:not(.day) a{color:#d6dfed;text-underline-offset:4px}
+html:not(.day) button{color:#eff1f5;border-color:#515661;background:linear-gradient(130deg,#30333a,#1c1e23)}
+html:not(.day) button:enabled:hover{border-color:#c4cfde;box-shadow:0 0 0 1px #a5b3ca}
+html:not(.day) :focus-visible{outline:2px solid #d6e4fe;outline-offset:3px}
+html:not(.day) :is(button.primary,button.solid,button[aria-pressed=true],footer button){background:linear-gradient(140deg,#f6f8fc,#bbc6d8);color:#16181d;border-color:#ccd5e4}
+
+html:not(.day) :is(header,#orders>div){border-color:#37393f}
+html:not(.day) :is(article,section,form){background:#191a1e;border-color:#36383f}
+html:not(.day) #stats article:first-child{background:linear-gradient(135deg,#343945,#202228);border-color:#545d6b}
+html:not(.day) :is(p,small,header span,label,#sales){color:#c4c9d3}
+html:not(.day) :is(input,select){background:#101114;color:#f6f7fa;border-color:#555964}
+html:not(.day) input::placeholder{color:#a9b1c0}
+html:not(.day) :is(.paid,#notice){color:#9fdfce}
+html:not(.day) .due{color:#f1bcae}
+html:not(.day) #sales i{background:linear-gradient(#a9b8cd,#58677e)}
+html:not(.day) #sales div:last-child i{background:linear-gradient(#fafcff,#b1bfd3)}
+html:not(.day) meter{accent-color:#bccadd}
+@media(max-width:520px){#stats{grid-template-columns:1fr}#stats article{display:flex;align-items:center;justify-content:space-between}#sales div{font-size:9px}#sales{gap:1px}}
+}</style>
+<header><a href="./index.html#desk">← Arfath Shaik / Portfolio</a><span>Demo · Fictional data</span><button id="reset">Reset demo</button></header>
+<h1>Order desk</h1><p>Run a sample stationery shop. Add an order, record a payment or print a sample invoice. Use fictional names only. Refresh to reset.</p>
+<div id="stats"></div>
+<section><h2>Payments received · Last 7 days</h2><div id="sales"></div></section>
+<section><h2>Inventory</h2><div id="stock"></div></section>
+<form id="newOrder"><h2>New order</h2><label>Customer alias<input required name="alias" maxlength="32" pattern="[A-Za-z][A-Za-z0-9 .\-]*" title="Start with a letter. Use letters, numbers, spaces, dots or hyphens." placeholder="Example Shop"></label><label>Item<select name="product"></select></label><label>Quantity<input name="qty" type="number" min="1" max="100" value="1" required></label><button class="primary">Add order</button></form>
+<div role="status" id="notice"></div>
+<section><div class="row"><h2>Orders</h2><button id="export">Export filtered CSV ↓</button></div><div class="row"><input id="query" type="search" aria-label="Search orders" placeholder="Customer, item or ID"><select id="filter" aria-label="Payment status"><option>All payments</option><option>Paid</option><option>Pending</option></select></div><div id="orders"></div></section>
+<div id="invoice" hidden></div>
+<script>
+const el=id=>document.getElementById(id),items=['Journal','Pen set','Sketchbook'],prices=[450,250,600],money=n=>'₹'+n.toLocaleString('en-IN'),form=el('newOrder');
+let orders,visible
+items.forEach((name,i)=>form.product.add(new Option(name+' · '+money(prices[i]),i)))
+function reset(){
+ orders=['Aster','Rowan','Maple','Olive','Birch','Aster','Maple','Cedar','Lotus'].map((name,i)=>({id:101+i,name,item:i%3,qty:[3,4,2,6,2,5,3,4,2][i],day:[6,5,4,3,2,1,0,null,null][i]})).reverse()
+ form.reset();el('query').value='';el('filter').selectedIndex=0;render('Sample orders restored.')
+}
+const amount=o=>prices[o.item]*o.qty,paid=o=>o.day!==null,statusOf=o=>paid(o)?'Paid':'Pending',stock=i=>50-orders.filter(o=>o.item===i).reduce((s,o)=>s+o.qty,0)
+function render(msg=''){
+ el('notice').textContent=msg
+ const total=arr=>arr.reduce((s,o)=>s+amount(o),0)
+ el('stats').innerHTML=['Received','Outstanding','Customers'].map((k,i)=>'<article><small>'+k+'</small><b>'+[money(total(orders.filter(paid))),money(total(orders.filter(o=>!paid(o)))),new Set(orders.map(o=>o.name.toLowerCase())).size][i]+'</b></article>').join('')
+ const days=[6,5,4,3,2,1,0].map(i=>total(orders.filter(o=>o.day===i)))
+ el('sales').innerHTML=days.map((sum,i)=>'<div>'+money(sum)+'<i style="height:'+100*sum/Math.max(...days)+'px"></i>'+(i===6?'Today':(6-i)+'d ago')+'</div>').join('')
+ el('stock').innerHTML=items.map((k,i)=>'<div>'+k+' · '+stock(i)+' left<meter max="50" value="'+stock(i)+'"></meter></div>').join('')
+ const q=el('query').value.trim().toLowerCase()
+ visible=orders.filter(o=>(!el('filter').selectedIndex||el('filter').value===statusOf(o))&&('#'+o.id+' '+o.name+' '+items[o.item]).toLowerCase().includes(q))
+ el('orders').replaceChildren();el('export').disabled=!visible.length
+ if(!visible.length)el('orders').textContent='No matching orders. Try another name or payment status.'
+ visible.forEach(o=>{
+ const row=document.createElement('div')
+ const add=(tag,text)=>{const t=document.createElement(tag);t.textContent=text;row.append(t);return t}
+ add('span','#'+o.id+' · '+o.name);add('span',items[o.item]+' × '+o.qty);add('b',money(amount(o)));add('span',statusOf(o)).className=paid(o)?'paid':'due'
+ const actions=add('span','')
+ if(!paid(o)){const p=add('button','Mark paid');p.onclick=()=>{o.day=0;render('Payment recorded for #'+o.id)};actions.append(p)}
+ const printBtn=add('button','Invoice');printBtn.onclick=()=>{el('invoice').innerText=['SAMPLE INVOICE · DEMO ONLY','#'+o.id,o.name,items[o.item]+' × '+o.qty+' at '+money(prices[o.item]),'Total '+money(amount(o)),statusOf(o)].join('\n\n');window.print()};actions.append(printBtn)
+ el('orders').append(row)
+ })
+}
+form.onsubmit=e=>{e.preventDefault();let item=+form.product.value,qty=+form.qty.value,id=orders[0].id+1;if(qty>stock(item)){el('notice').textContent='Only '+stock(item)+' available. Reduce quantity or choose another item.';return}orders.unshift({id,name:form.elements.alias.value.trim(),item,qty,day:null});form.reset();el('query').value='';el('filter').selectedIndex=0;render('Order #'+id+' added. Inventory updated.')}
+el('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Order,Customer,Item,Quantity,INR,Status',...visible.map(o=>[o.id,o.name,items[o.item],o.qty,amount(o),statusOf(o)].join(','))].join('\r\n')],{type:'text/csv'}));a.download='sample-orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+el('query').oninput=el('filter').onchange=()=>render();el('reset').onclick=reset;reset();el('notice').textContent=''
+</script></html>

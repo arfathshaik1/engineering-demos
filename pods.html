@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pod health dashboard</title>
+<style>body{background:#0a1b33;color:white;font:17px/1.6 system-ui;margin:5% auto;width:min(90%,760px)}textarea,button{font:inherit;border:0;padding:12px;border-radius:10px}textarea{width:100%;box-sizing:border-box;font:14px/1.5 monospace}button{background:#76ecd8;cursor:pointer}pre{white-space:pre-wrap;color:#86eedc;overflow-wrap:anywhere}</style>
+<h1>Pod health dashboard</h1><p>Inspect a synthetic Kubernetes PodList locally. Readiness comes from the Ready condition. Restarts are summed across regular containers.</p>
+<label>PodList JSON<textarea rows="12" id="data" spellcheck="false">{"items":[
+{"metadata":{"name":"api"},"status":{"phase":"Running","conditions":[{"type":"Ready","status":"True"}],"containerStatuses":[{"restartCount":0}]}},
+{"metadata":{"name":"worker"},"status":{"phase":"Running","conditions":[{"type":"Ready","status":"False"}],"containerStatuses":[{"restartCount":3}]}}
+]}</textarea></label>
+<button id="go">Check pods</button><pre id="result" aria-live="polite"></pre>
+<script>
+function check(){
+ const out=document.querySelector('#result');
+ try{
+ const {items}=JSON.parse(document.querySelector('#data').value);
+ let ready=0;
+ const rows=items.map(p=>{
+ const status=p.status||{};
+ if(!p.metadata?.name)throw Error();
+ const ok=(status.conditions||[]).some(c=>c.type==='Ready'&&c.status==='True');
+ const restarts=(status.containerStatuses||[]).reduce((n,c)=>n+Number(c.restartCount||0),0);
+ ready+=Number(ok);
+ return [p.metadata.name,status.phase||'Unknown',ok?'Ready':'Not ready',restarts+' restarts'].join(' · ');
+ });
+ out.textContent=[ready+' / '+items.length+' ready',...rows].join('\n');
+ }catch{out.textContent='Check the JSON. Each item needs a metadata.name and valid status fields.'}
+}
+document.querySelector('#go').onclick=check;check()
+</script></html>
