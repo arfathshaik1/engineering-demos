@@ -32,7 +32,10 @@ async function run() {
       assert.match(await p.innerText('#stock'), /Journal · 36 left/);
       const [download] = await Promise.all([p.waitForEvent('download'),p.click('#export')]);
       assert.deepEqual((await fs.readFile(await download.path(),'utf8')).split(/\r?\n/),
-        ['Order,Customer,Item,Quantity,INR,Status','110,North Shop,Journal,2,900,Paid']);
+        ['Order,Customer,Item,Quantity,INR,Status','"110","North Shop","Journal","2","900","Paid"']);
+      const cells = ['Smith, Jo', 'A "quote"', '=1+1', '+1', '-1', '@text', 0, null];
+      assert.deepEqual(await p.evaluate(values => values.map(csvCell), cells),
+        ['"Smith, Jo"', '"A ""quote"""', ...cells.slice(2,6).map(v => `"'${v}"`), '"0"', '""']);
       await p.click('#reset');
       assert.match(await p.innerText('#stock'), /Journal · 38 left/);
       await open('menu');

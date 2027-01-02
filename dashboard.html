@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order desk · Interactive demo by Arfath Shaik</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order desk · Interactive demo by Arfath Shaik</title><meta name="description" content="Interactive stationery shop dashboard demo with orders, payments, inventory and CSV export using fictional data.">
 <style>
 *{box-sizing:border-box}body{margin:0 auto;width:min(92%,1130px);font:16px/1.5 system-ui;color:#253531;background:#f5f5ef;padding-bottom:70px}header,.row,form{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c9d3cb;padding:24px 0}a{color:#126353}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.06em;margin:30px 0 0}h2{font-size:21px;letter-spacing:-.04em}p{margin:5px 0 24px;color:#4c6159}small,header span{font:600 12px monospace;letter-spacing:.08em;text-transform:uppercase}
 #stats,#stock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}article,section,form{padding:clamp(13px,2vw,24px);border-radius:14px;background:white;border:1px solid #dbe0da}article:first-child,button.primary{background:#104e44;color:white}article b{display:block;font-size:clamp(22px,3vw,35px);letter-spacing:-.04em}section,form{margin-top:18px}section h2,form h2{margin:0 0 10px}input,button,select{font:inherit;padding:9px 12px;border:1px solid #bdcbc5;color:#173831;border-radius:8px;background:white;max-width:100%;min-height:44px}button{cursor:pointer}button:hover{box-shadow:0 0 0 2px #6ab498}label{display:grid;gap:5px;font-size:14px;flex:1;min-width:140px}label input,label select{font-size:16px;width:100%}form{align-items:end}form h2{width:100%}#orders>div{display:grid;grid-template-columns:1.1fr 1fr .7fr .7fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #dae0da}#orders button{font-size:14px;padding:6px 10px}#orders span{overflow-wrap:anywhere}.paid{color:#196351}.due{color:#965000}meter{display:block;width:100%;accent-color:#136958}#notice{color:#145745;font-weight:600;margin:12px 0}#sales{display:flex;gap:12px;align-items:end;height:165px}#sales div{flex:1;font-size:12px;text-align:center}#sales i{display:block;background:#5b9484;border-radius:5px 5px 0 0;margin:6px auto;width:80%}#sales div:last-child i{background:#103f37}
 @media(max-width:760px){#orders>div{grid-template-columns:1fr 1fr}#stats,#stock{gap:6px}#stats article{padding:10px}article b{font-size:18px}small{font-size:10px}#sales{gap:3px}#sales div{font-size:10px}#stock{grid-template-columns:1fr}}
 @media print{body>*:not(#invoice){display:none!important}#invoice{display:block!important}}
-</style><script>try{if(localStorage.getItem('studioTheme')==='day')document.documentElement.classList.add('day')}catch{}</script>
+</style><script>try{if(localStorage.getItem('portfolioSilverTheme')==='day')document.documentElement.classList.add('day')}catch{}</script>
 <style>
 @media screen{
 html:not(.day){color-scheme:dark;background:#101011}
@@ -28,7 +28,7 @@ html:not(.day) #sales div:last-child i{background:linear-gradient(#fafcff,#b1bfd
 html:not(.day) meter{accent-color:#bccadd}
 @media(max-width:520px){#stats{grid-template-columns:1fr}#stats article{display:flex;align-items:center;justify-content:space-between}#sales div{font-size:9px}#sales{gap:1px}}
 }</style>
-<header><a href="./index.html#desk">← Arfath Shaik / Portfolio</a><span>Demo · Fictional data</span><button id="reset">Reset demo</button></header>
+<header><a href="./index.html#desk">← Engineering demos</a><span>Demo · Fictional data</span><button id="reset">Reset demo</button></header>
 <h1>Order desk</h1><p>Run a sample stationery shop. Add an order, record a payment or print a sample invoice. Use fictional names only. Refresh to reset.</p>
 <div id="stats"></div>
 <section><h2>Payments received · Last 7 days</h2><div id="sales"></div></section>
@@ -68,6 +68,8 @@ function render(msg=''){
  })
 }
 form.onsubmit=e=>{e.preventDefault();let item=+form.product.value,qty=+form.qty.value,id=orders[0].id+1;if(qty>stock(item)){el('notice').textContent='Only '+stock(item)+' available. Reduce quantity or choose another item.';return}orders.unshift({id,name:form.elements.alias.value.trim(),item,qty,day:null});form.reset();el('query').value='';el('filter').selectedIndex=0;render('Order #'+id+' added. Inventory updated.')}
-el('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Order,Customer,Item,Quantity,INR,Status',...visible.map(o=>[o.id,o.name,items[o.item],o.qty,amount(o),statusOf(o)].join(','))].join('\r\n')],{type:'text/csv'}));a.download='sample-orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const csvCell=v=>{const s=String(v??'');const safe=/^[=+\-@\t\r]/.test(s)?"'"+s:s;return '"'+safe.replace(/"/g,'""')+'"'}
+el('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Order,Customer,Item,Quantity,INR,Status',...visible.map(o=>[o.id,o.name,items[o.item],o.qty,amount(o),statusOf(o)].map(csvCell).join(','))].join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='sample-orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 el('query').oninput=el('filter').onchange=()=>render();el('reset').onclick=reset;reset();el('notice').textContent=''
-</script></html>
+</script>
+</html>

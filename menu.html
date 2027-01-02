@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ember &amp; Lime · Restaurant website demo by Arfath Shaik</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ember &amp; Lime · Restaurant website demo by Arfath Shaik</title><meta name="description" content="Interactive restaurant menu and takeaway basket demo using fictional data.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf1dd;color:#40221b;font:16px/1.45 system-ui}main,nav,footer>div{width:min(92%,1080px);margin:auto}nav,footer>div,.counter,.filters,.dish,header{display:flex;justify-content:space-between;align-items:center;gap:12px}nav{padding:18px 0;font-size:14px;flex-wrap:wrap}a{color:inherit}header{background:#49221a;color:#fff0ce;padding:clamp(24px,5vw,68px);border:6px double #edd6a8}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal clamp(42px,7vw,96px)/1 Georgia;letter-spacing:-.045em}i{color:#ff9c68}header p{margin-top:18px;color:#f2d9b4}small{font:600 12px monospace;letter-spacing:.12em;text-transform:uppercase}header svg{width:23%;flex:none}h2{font-size:42px;margin:32px 0 20px}h3{font-size:26px;letter-spacing:-.02em}.filters{justify-content:start;flex-wrap:wrap;gap:8px;margin-bottom:18px}button{cursor:pointer;color:inherit;background:transparent;font:600 14px system-ui;border:1px solid #9a775e;border-radius:30px;min-height:44px;padding:0 17px}button[aria-pressed=true],button:hover,.solid{background:#8a341c;color:white}button:disabled{opacity:.58;cursor:default}#menu{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;padding-bottom:130px}.dish{border-top:1px solid #cfb79a;padding:24px 0}.dish p{font-size:14px;color:#715442;margin:7px 0}.dish small{color:#795134}.counter{gap:6px}.counter button{font-size:20px;width:44px;padding:0}.counter b{text-align:center;min-width:20px}footer{position:fixed;bottom:0;width:100%;background:#3c1e16;color:#fff0ce;padding:15px 0}footer button{background:#ffb788;color:#40221b}dialog{width:min(92%,460px);color:inherit;border:none;background:#fff6e5;padding:24px}dialog::backdrop{background:#170b06b8}dialog h2{margin:0 0 20px;font-size:32px}dialog p{margin:16px 0}dialog .dish{padding:12px 0}[hidden]{display:none!important}@media(max-width:850px){#menu{grid-template-columns:1fr}header svg{display:none}.dish{flex-wrap:wrap}.dish>div:first-child{flex:1;min-width:145px}h3{font-size:22px}}
-</style><script>try{if(localStorage.getItem('studioTheme')==='day')document.documentElement.classList.add('day')}catch{}</script>
+</style><script>try{if(localStorage.getItem('portfolioSilverTheme')==='day')document.documentElement.classList.add('day')}catch{}</script>
 <style>
 @media screen{
 html:not(.day){color-scheme:dark;background:#101011}
@@ -21,7 +21,7 @@ html:not(.day) :is(footer,dialog){color:#f6f7fa;background:#191a1e;border-top:1p
 html:not(.day) dialog{border:1px solid #535866;border-radius:16px}
 html:not(.day) dialog::backdrop{background:#040509bc}
 }</style></head><body>
-<nav><a href="./index.html#restaurant">← Arfath’s portfolio</a><small>Fictional restaurant · Demo</small></nav>
+<nav><a href="./index.html#restaurant">← Engineering demos</a><small>Fictional restaurant · Demo</small></nav>
 <main><header><div><small>Hyderabad 　/　 Takeaway</small><h1>Ember <i>&amp;</i> Lime</h1><p>Slow-cooked rice, smoky grills and fresh citrus.</p></div>
 <svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#ffb27c" stroke-width="2"><defs><path id="w" d="M100 90 Q89 90 77 36 Q100 28 123 36 Q111 90 100 90Z"/></defs><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="76"/><use href="#w"/><use href="#w" transform="rotate(45 100 100)"/><use href="#w" transform="rotate(90 100 100)"/><use href="#w" transform="rotate(135 100 100)"/><use href="#w" transform="rotate(180 100 100)"/><use href="#w" transform="rotate(225 100 100)"/><use href="#w" transform="rotate(270 100 100)"/><use href="#w" transform="rotate(315 100 100)"/></svg></header>
 <h2>Our menu</h2><div class="filters" aria-label="Filter menu"><button aria-pressed="true">All</button><button aria-pressed="false">Vegetarian</button><button aria-pressed="false">Grills</button><button aria-pressed="false">Rice</button><button aria-pressed="false">Drinks</button></div><div id="menu"></div></main>
@@ -42,4 +42,5 @@ cards.forEach((el,i)=>el.querySelectorAll('button').forEach((button,j)=>button.o
 const filters=document.querySelectorAll('.filters button');
 filters.forEach(b=>b.onclick=()=>{filters.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.textContent;cards.forEach((card,i)=>card.hidden=!(f==='All'||f===dishes[i][3]||f==='Vegetarian'&&dishes[i][4]))});
 get('review').onclick=()=>dialog.showModal();get('back').onclick=()=>dialog.close();get('clear').onclick=()=>{dialog.close();qty.fill(0);update();filters[0].focus()};update();
-</script></body></html>
+</script>
+</body></html>

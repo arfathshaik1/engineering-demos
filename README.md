@@ -1,14 +1,14 @@
 # Engineering demos · Arfath Shaik
 
-[Portfolio](https://arfathshaik.netlify.app/) · [GitHub profile](https://github.com/arfathshaik1)
+[Portfolio](https://arfathshaik.com/) · [GitHub profile](https://github.com/arfathshaik1)
 
 Three browser demos and two command-line exercises explore a common question. **How do you know a change preserved the result you care about?** In Order Desk, recording payment must leave stock alone. In SQLite, adding an index must preserve both the count and the sum.
 
 | Try the hosted demo | Inspect the source | Check the behaviour |
 | --- | --- | --- |
-| [Order Desk](https://arfathshaik.netlify.app/dashboard) | [dashboard.html](dashboard.html) | Reserve stock once per order |
-| [Ember & Lime](https://arfathshaik.netlify.app/menu) | [menu.html](menu.html) | Keep basket contents across filters |
-| [Pod readiness](https://arfathshaik.netlify.app/pods) | [pods.html](pods.html) | Distinguish running from ready |
+| [Order Desk](https://arfathshaik.com/dashboard) | [dashboard.html](dashboard.html) | Reserve stock once per order |
+| [Ember & Lime](https://arfathshaik.com/menu) | [menu.html](menu.html) | Keep basket contents across filters |
+| [Pod readiness](https://arfathshaik.com/pods) | [pods.html](pods.html) | Distinguish running from ready |
 
 **Run locally** — Download and extract the repository, then open [index.html](index.html) in a modern browser. No server, account or package installation is needed to try the demos. Reloading clears changes. Use fictional inputs only.
 
@@ -28,7 +28,7 @@ The orders array is the source of truth. Each product starts with 50 units. Stoc
 | Add two journals for North Shop | 36 | ₹11,100 | ₹3,100 |
 | Mark order 110 paid | 36 | ₹12,000 | ₹2,200 |
 
-Try 39 journals first. The stock check should refuse the order. Search for North and export after payment. Expect one data row. The CSV writer relies on the restricted alias alphabet and fixed product names. Broader inputs would require proper CSV escaping and spreadsheet-safe handling.
+Try 39 journals first. The stock check should refuse the order. Search for North and export after payment. Expect one data row. The export quotes every data field and doubles embedded quotes. It prefixes spreadsheet formula markers with an apostrophe. The header stays unquoted.
 
 This is a single-tab simulation. A shared version would need authenticated users, persistent orders and an atomic reservation check to prevent concurrent overselling. Payments are simulated and invoices are illustrative.
 
